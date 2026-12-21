@@ -87,7 +87,7 @@ input[type=text], input[type=tel], input[type=number], input[type=date], textare
 .lines .rm { background: none; border: 0; color: var(--mute); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 6px 0; }
 .sum { margin: 16px 0; font-size: 15px; } .sum div { display: flex; justify-content: space-between; padding: 4px 0; } .sum .tot { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; font-weight: 700; } .sum .tot dd { font-family: var(--serif); font-size: 24px; }
 .bank { background: var(--mocha); color: var(--cream); padding: 18px; margin: 14px 0 18px; } .bank h2 { color: var(--cream); border-color: rgba(255,255,255,.3); padding-top: 0; } .bank dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; } .bank dd { text-align: right; } .bank .add.line { color: var(--cream); border-color: var(--cream); margin-top: 10px; } .bank .small { color: var(--cream); opacity: .85; } .pays .bank { margin: 0 0 8px; } .add.dis { background: var(--line); border-color: var(--line); pointer-events: none; }
-.final { background: var(--paper); border: 1px solid var(--line); padding: 16px; margin: 14px 0; } .final p { margin-bottom: 10px; } .alt { margin: 10px 0; } .alt summary { cursor: pointer; color: var(--mocha); min-height: 44px; display: flex; align-items: center; font-size: 14px; }
+.final { background: var(--paper); border: 1px solid var(--line); padding: 16px; margin: 14px 0; } .final textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid var(--line); font-size: 13px; line-height: 1.6; } .final p { margin-bottom: 10px; } .alt { margin: 10px 0; } .alt summary { cursor: pointer; color: var(--mocha); min-height: 44px; display: flex; align-items: center; font-size: 14px; }
 .err { color: var(--err); font-size: 14px; margin: 8px 0; }
 .done textarea { width: 100%; margin: 12px 0; padding: 10px; border: 1px solid var(--line); font-size: 13px; line-height: 1.6; } .done .two { gap: 10px; }
 .found { background: var(--paper); border: 1px solid var(--line); padding: 16px; margin-top: 16px; font-size: 14px; white-space: pre-wrap; }
@@ -223,23 +223,23 @@ footer { background: var(--mocha-d); color: var(--cream); margin-top: 48px; text
 <dl class="sum"><div><dt>商品小計</dt><dd data-sub>NT$ 0</dd></div><div><dt>運費（滿 NT$ 3,000 免運）</dt><dd data-ship>NT$ 250</dd></div><div class="tot"><dt>應付總額</dt><dd data-total>NT$ 0</dd></div></dl>
 <h2>收件資料</h2><div class="two"><label class="f"><span>收件人姓名</span><input id="name" name="name" type="text" placeholder="真實姓名" autocomplete="name"></label><label class="f"><span>手機號碼</span><input id="phone" name="phone" type="tel" placeholder="09xx-xxx-xxx" autocomplete="tel"></label></div>
 <label class="f"><span>收件地址</span><input id="addr" name="addr" type="text" placeholder="縣市、區、路名門牌" autocomplete="street-address"></label>
-<label class="f"><span>電子信箱</span><input id="email" name="email" type="email" placeholder="訂單確認信會寄到這裡" autocomplete="email"></label>
 <label class="f"><span>備註（選填）</span><textarea id="note" name="note" rows="2" placeholder="例如：希望到貨時段"></textarea></label>
 <h2>付款方式</h2><div class="pays">
 <label><input type="radio" name="pay" value="銀行匯款" checked><b>銀行匯款</b><span>送出後會顯示匯款帳號，匯款後請用官方 LINE 告知帳號後五碼。</span></label>
 <div class="bank" data-paybank><h2>匯款資訊</h2><dl><div><dt>銀行</dt><dd>（007）第一銀行 東港分行</dd></div><div><dt>帳號</dt><dd><b>752-5047-9749</b></dd></div><div><dt>匯款金額</dt><dd><b data-total>NT$ 0</b></dd></div></dl><p class="small">請在 24 小時內完成匯款，並用官方 LINE 告知帳號後五碼，對帳完成後 3–5 天出貨。</p></div>
 <label><input type="radio" name="pay" value="貨到付款"><b>貨到付款</b><span>收到商品時付款給宅配人員。</span></label></div>
 <p class="err" data-err hidden></p>
-<button type="submit" class="add" data-submit>送出訂單</button>
-<p class="small">送出後訂單會直接傳給澤海集，不需要再傳 LINE。下單後 3–5 天出貨，冷凍宅配。</p></form></div></section>
+<button type="submit" class="add" data-submit>產生訂單</button>
+<p class="small">送出後請把訂單內容傳到官方 LINE 即完成。下單後 3–5 天出貨，冷凍宅配。</p></form></div></section>
 <section class="pg" id="pg-done" hidden>
 <nav class="crumb"><a href="#home" data-go="home">首頁</a> › <span>訂單完成</span></nav>
-<div class="in co"><h1>訂單已送出</h1>
+<div class="in co"><h1>傳送訂單</h1>
 <p>訂單編號 <b data-oid></b></p>
-<p class="small" data-mailnote>訂單確認信會寄到您填寫的信箱，請留意收件匣或垃圾郵件。</p>
+<div class="final"><p><b>訂單尚未送出</b>：請先按「複製訂單內容」，再按「傳到官方 LINE」，把訂單貼上傳給我們，我們才會收到這筆訂單。</p>
+<textarea readonly rows="10" data-order-text></textarea>
+<button type="button" class="add" data-copy>1. 複製訂單內容</button>
+<a class="add" style="margin-top:10px" href="https://lin.ee/ZqmSrpu" target="_blank" rel="noopener">2. 傳到官方 LINE</a></div>
 <div class="bank" data-donebank hidden><h2>匯款資訊</h2><dl><div><dt>銀行</dt><dd>（007）第一銀行 東港分行</dd></div><div><dt>帳號</dt><dd><b>752-5047-9749</b></dd></div><div><dt>匯款金額</dt><dd><b data-donetotal></b></dd></div></dl><button type="button" class="add line" data-copy-acct>複製帳號</button><p class="small">請在 24 小時內完成匯款，並用官方 LINE 告知帳號後五碼，對帳完成後 3–5 天出貨。</p></div>
-<details class="alt"><summary>查看訂單內容</summary><textarea readonly rows="10" data-order-text></textarea><button type="button" class="add line" data-copy>複製訂單內容</button></details>
-<p>有任何問題，請透過 <a href="https://lin.ee/ZqmSrpu" target="_blank" rel="noopener">官方 LINE</a> 聯絡我們。</p>
 <p class="small">請記下訂單編號，之後可到「訂單查詢」查看。</p>
 <a class="add line" href="#home" data-go="home" style="margin-top:16px">回到首頁</a></div></section>
 <section class="pg" id="pg-track" hidden>
@@ -301,7 +301,7 @@ function openCart(){$('[data-cart]').hidden=false;$('.shade').hidden=false;} win
 render();
 /* 訂單 */
 function oid(){var d=new Date(),s='ZH'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);var n=load('zh-seq',{});n[s]=(n[s]||0)+1;save('zh-seq',n);return s+'-'+('00'+n[s]).slice(-3)}
-function shipVals(){var sf=$('#ship');return {name:sf.name.value.trim(),phone:sf.phone.value.trim(),addr:sf.addr.value.trim(),email:sf.email.value.trim(),note:sf.note.value.trim(),pay:sf.pay.value}}
+function shipVals(){var sf=$('#ship');return {name:sf.name.value.trim(),phone:sf.phone.value.trim(),addr:sf.addr.value.trim(),email:'',note:sf.note.value.trim(),pay:sf.pay.value}}
 document.addEventListener('change',function(e){if(e.target.name==='pay'&&e.target.form&&e.target.form.id==='ship')$('[data-paybank]').hidden=e.target.value!=='銀行匯款';});
 function postForm(v,id,items,s,ship){var il=Object.keys(items).map(function(k){return byK[k].name+'×'+items[k]}).join('、')+(ship?'（運費 250）':'（免運）')+(v.email?'；信箱 '+v.email:'')+(v.note?'；備註：'+v.note:'');
  var body=new URLSearchParams();body.append('entry.'+FORM.no,id);body.append('entry.'+FORM.name,v.name);body.append('entry.'+FORM.phone,v.phone);body.append('entry.'+FORM.addr,v.addr);body.append('entry.'+FORM.pay,v.pay);body.append('entry.'+FORM.items,il);body.append('entry.'+FORM.total,String(s+ship));if(v.email){body.append('emailAddress',v.email);body.append('emailReceipt','true');}
@@ -309,17 +309,16 @@ function postForm(v,id,items,s,ship){var il=Object.keys(items).map(function(k){r
 $('#ship').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=$('[data-err]',f);err.hidden=true;
  if(!count()){err.textContent='購物車是空的，請先加入商品。';err.hidden=false;return}
  var v=shipVals();if(!v.name||!/^09\d{2}-?\d{3}-?\d{3}$/.test(v.phone)||!v.addr){err.textContent='請填寫收件人、正確的手機號碼與地址。';err.hidden=false;return}
- if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err.textContent='電子信箱格式不正確。';err.hidden=false;return}
- var btn=$('[data-submit]',f);btn.disabled=true;btn.textContent='送出中…';
+  var btn=$('[data-submit]',f);btn.disabled=true;btn.textContent='送出中…';
  var s=sub(),ship=s>=FREE?0:SHIP,id=oid(),items=Object.assign({},cart),pay=v.pay,bank=pay==='銀行匯款';
  var lines=Object.keys(items).map(function(k){return '・'+byK[k].name+' × '+items[k]+'　'+money(byK[k].price*items[k])});
  var txt=['【澤海集訂單】'+id,'收件人：'+v.name,'手機：'+v.phone,'地址：'+v.addr].concat(v.email?['信箱：'+v.email]:[]).concat(['付款方式：'+pay,'商品：']).concat(lines).concat(['小計：'+money(s),'運費：'+(ship?money(ship):'免運'),'總額：'+money(s+ship)]);
  if(v.note)txt.push('備註：'+v.note);if(bank)txt.push('','匯款資訊：'+BANK.bank,'帳號：'+BANK.acct,'匯款金額：'+money(s+ship),'匯款後請用官方 LINE 告知帳號後五碼');
  var os=load('zh-orders',{});os[id]={id:id,at:new Date().toISOString(),text:txt.join('\n'),status:'已下單，等待確認',items:items,pay:pay};save('zh-orders',os);
- postForm(v,id,items,s,ship).then(function(){var d=$('#pg-done');$('[data-oid]',d).textContent=id;$('[data-order-text]',d).value=txt.join('\n');$('[data-donebank]',d).hidden=!bank;$('[data-donetotal]',d).textContent=money(s+ship);$('[data-mailnote]',d).hidden=!v.email;
+ Promise.resolve().then(function(){var d=$('#pg-done');$('[data-oid]',d).textContent=id;$('[data-order-text]',d).value=txt.join('\n');$('[data-donebank]',d).hidden=!bank;$('[data-donetotal]',d).textContent=money(s+ship);
   cart={};render();f.reset();$('[data-paybank]').hidden=false;btn.disabled=false;btn.textContent='送出訂單';location.hash='done';});});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy-acct]');if(!b)return;var t=BANK.acct,done=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製帳號'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else done();});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var ta=$('[data-order-text]',b.closest('details')||document);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var ta=$('[data-order-text]',b.closest('.final')||document);
  var done=function(){var t0=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=t0},1500)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();done()})}else{ta.select();done()}});
 $('[data-track]').addEventListener('click',function(){var id=$('#t-order').value.trim(),os=load('zh-orders',{}),box=$('[data-found]');box.hidden=false;
