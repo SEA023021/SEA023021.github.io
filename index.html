@@ -304,7 +304,7 @@ function oid(){var d=new Date(),s='ZH'+String(d.getFullYear()).slice(2)+('0'+(d.
 function shipVals(){var sf=$('#ship');return {name:sf.name.value.trim(),phone:sf.phone.value.trim(),addr:sf.addr.value.trim(),email:sf.email.value.trim(),note:sf.note.value.trim(),pay:sf.pay.value}}
 document.addEventListener('change',function(e){if(e.target.name==='pay'&&e.target.form&&e.target.form.id==='ship')$('[data-paybank]').hidden=e.target.value!=='銀行匯款';});
 function postForm(v,id,items,s,ship){var il=Object.keys(items).map(function(k){return byK[k].name+'×'+items[k]}).join('、')+(ship?'（運費 250）':'（免運）')+(v.email?'；信箱 '+v.email:'')+(v.note?'；備註：'+v.note:'');
- var body=new URLSearchParams();body.append('entry.'+FORM.no,id);body.append('entry.'+FORM.name,v.name);body.append('entry.'+FORM.phone,v.phone);body.append('entry.'+FORM.addr,v.addr);body.append('entry.'+FORM.pay,v.pay);body.append('entry.'+FORM.items,il);body.append('entry.'+FORM.total,String(s+ship));if(v.email)body.append('emailAddress',v.email);
+ var body=new URLSearchParams();body.append('entry.'+FORM.no,id);body.append('entry.'+FORM.name,v.name);body.append('entry.'+FORM.phone,v.phone);body.append('entry.'+FORM.addr,v.addr);body.append('entry.'+FORM.pay,v.pay);body.append('entry.'+FORM.items,il);body.append('entry.'+FORM.total,String(s+ship));if(v.email){body.append('emailAddress',v.email);body.append('emailReceipt','true');}
  return fetch(FORM.url.replace('viewform','formResponse'),{method:'POST',mode:'no-cors',body:body}).catch(function(){});}
 $('#ship').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=$('[data-err]',f);err.hidden=true;
  if(!count()){err.textContent='購物車是空的，請先加入商品。';err.hidden=false;return}
