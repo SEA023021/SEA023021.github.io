@@ -68,6 +68,7 @@ img { display: block; object-fit: cover; max-width: 100%; } a { color: var(--moc
 .qty { display: flex; border: 1px solid var(--line); background: #fff; } .qty button { width: 44px; height: 44px; border: 0; background: none; font-size: 20px; cursor: pointer; }
 .qty input { width: 56px; text-align: center; border: 0; border-inline: 1px solid var(--line); background: none; -moz-appearance: textfield; } .qty input::-webkit-inner-spin-button { display: none; }
 .add { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; background: var(--mocha); color: var(--cream); border: 1px solid var(--mocha); letter-spacing: .2em; cursor: pointer; text-decoration: none; }
+.cfm { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; } .cbox { background: var(--cream); color: var(--ink); max-width: 420px; width: 100%; padding: 22px 20px; max-height: 90vh; overflow: auto; } .cbox h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 18px; } .cdl { margin: 0 0 8px; } .cdl div { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .cdl dt { flex: 0 0 5em; color: var(--mocha); } .cdl dd { margin: 0; flex: 1; white-space: pre-line; word-break: break-all; } .cbtn { display: flex; gap: 10px; margin-top: 14px; } .cbtn .add { flex: 1; width: auto; margin: 0; }
 .add:disabled { background: var(--line); border-color: var(--line); color: #fff; cursor: not-allowed; } .add.line { background: none; color: var(--mocha); }
 .small { font-size: 13px; color: var(--mute); margin-top: 10px; } .mute { color: var(--mute); }
 .info { max-width: 720px; margin: 0 auto 56px; line-height: 2; background: var(--paper); border: 1px solid var(--line); padding: clamp(16px, 4vw, 26px); }
@@ -257,6 +258,7 @@ footer { background: var(--mocha-d); color: var(--cream); margin-top: 48px; text
 <ul class="lines" data-lines></ul><p class="empty" data-cart-empty>購物車是空的</p>
 <dl class="sum"><div><dt>小計</dt><dd data-sub>NT$ 0</dd></div><div><dt>運費</dt><dd data-ship>NT$ 250</dd></div><div class="tot"><dt>總額</dt><dd data-total>NT$ 0</dd></div></dl>
 <a class="add" href="#checkout" data-go="checkout">前往結帳</a><button type="button" class="add line" style="width:100%;margin-top:10px" data-cart-close>繼續購物</button></div></aside><div class="shade" data-cart-close hidden></div>
+<div class="cfm" data-confirm hidden><div class="cbox"><h2>請確認訂單資料</h2><dl class="cdl" data-confirm-body></dl><p class="small">送出後如需修改，請透過官方 LINE 聯絡我們。</p><div class="cbtn"><button type="button" class="add line" data-confirm-no>返回修改</button><button type="button" class="add" data-confirm-yes>確認送出</button></div></div></div>
 <footer><div class="in"><img src="img/logo.png" alt="" class="flogo"><p>澤海集｜海鮮・熟食・冷凍宅配到府</p>
 <p><a href="https://lin.ee/ZqmSrpu" target="_blank" rel="noopener">官方 LINE 下單／聯絡</a>・訂單查詢洽官方 LINE</p>
 <p class="small">收到商品如有退冰、破損或少寄，請先拍照並透過官方 LINE 聯絡我們。</p></div></footer>
@@ -303,6 +305,9 @@ document.addEventListener('click',function(e){var b;
  if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];render();}
  if(e.target.closest('[data-cart-open]'))openCart();if(e.target.closest('[data-cart-close]'))closeCart();
  if(e.target.closest('[data-cart] [data-go]'))closeCart();});
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+document.addEventListener('click',function(e){if(e.target.closest('[data-confirm-no]')){$('[data-confirm]').hidden=true}
+ if(e.target.closest('[data-confirm-yes]')){$('[data-confirm]').hidden=true;var f=$('#ship');f.dataset.ok='1';f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))}});
 function openCart(){$('[data-cart]').hidden=false;$('.shade').hidden=false;} window.closeCart=function(){$('[data-cart]').hidden=true;$('.shade').hidden=true;};
 render();
 
@@ -334,6 +339,10 @@ $('#ship').addEventListener('submit',function(e){e.preventDefault();var f=e.targ
  if(!count()){err.textContent='購物車是空的，請先加入商品。';err.hidden=false;return}
  var v=shipVals();if(!v.name||!/^09\d{2}-?\d{3}-?\d{3}$/.test(v.phone)){err.textContent='請填寫收件人與正確的手機號碼。';err.hidden=false;return}
  var ae=addrErr(v);if(ae){err.textContent=ae;err.hidden=false;return}
+ if(f.dataset.ok!=='1'){var s0=sub(),sh0=s0>=FREE?0:SHIP,it0=Object.keys(cart).map(function(k){return byK[k].name+' × '+cart[k]}).join('\n');
+  var rows=[['收件人',v.name],['手機',v.phone],['地址',v.addr],['付款方式',v.pay],['商品',it0],['運費',sh0?money(sh0):'免運'],['總額',money(s0+sh0)]];if(v.note)rows.push(['備註',v.note]);
+  $('[data-confirm-body]').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');$('[data-confirm]').hidden=false;return}
+ f.dataset.ok='';
   var btn=$('[data-submit]',f);btn.disabled=true;btn.textContent='送出中…';
  var s=sub(),ship=s>=FREE?0:SHIP,id=oid(),items=Object.assign({},cart),pay=v.pay,bank=pay==='銀行匯款';
  var lines=Object.keys(items).map(function(k){return '・'+byK[k].name+' × '+items[k]+'　'+money(byK[k].price*items[k])});
