@@ -86,7 +86,7 @@ input[type=text], input[type=tel], input[type=number], input[type=date], textare
 .lines li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .lines img { width: 64px; height: 64px; } .lines .q { display: flex; align-items: center; gap: 6px; margin-top: 4px; } .lines .q button { width: 32px; height: 32px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
 .lines .rm { background: none; border: 0; color: var(--mute); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 6px 0; }
-.sum { margin: 16px 0; font-size: 15px; } .sum div { display: flex; justify-content: space-between; padding: 4px 0; } .sum .tot { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; font-weight: 700; } .sum .tot dd { font-family: var(--serif); font-size: 24px; }
+.sum { margin: 16px 0; font-size: 15px; } .sum div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .sum dt { flex: 0 0 auto; } .sum dd { margin: 0; text-align: right; } .sum .tot { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; font-weight: 700; } .sum .tot dd { font-family: var(--serif); font-size: 24px; }
 .bank { background: var(--mocha); color: var(--cream); padding: 18px; margin: 14px 0 18px; } .bank h2 { color: var(--cream); border-color: rgba(255,255,255,.3); padding-top: 0; } .bank dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; } .bank dd { text-align: right; } .bank .add.line { color: var(--cream); border-color: var(--cream); margin-top: 10px; } .bank .small { color: var(--cream); opacity: .85; } .pays .bank { margin: 0 0 8px; } .add.dis { background: var(--line); border-color: var(--line); pointer-events: none; }
 .final { background: var(--paper); border: 1px solid var(--line); padding: 16px; margin: 14px 0; } .final textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid var(--line); font-size: 13px; line-height: 1.6; } .final p { margin-bottom: 10px; } .alt { margin: 10px 0; } .alt summary { cursor: pointer; color: var(--mocha); min-height: 44px; display: flex; align-items: center; font-size: 14px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .lab { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; } select { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0; font: inherit; } select:disabled { color: var(--mute); background: var(--soft, #f3efe9); }
@@ -271,6 +271,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function enc(t){return String(t).replace(/[%&#+?\/=\s]/g,function(c){return encodeURIComponent(c)})}
 function formUrl(v){return FORM.url+'?usp=pp_url&entry.'+FORM.no+'='+enc(v.no||'')+'&entry.'+FORM.name+'='+enc(v.name||'')+'&entry.'+FORM.phone+'='+enc(v.phone||'')+'&entry.'+FORM.addr+'='+enc(v.addr||'')+'&entry.'+FORM.pay+'='+enc(v.pay||'')+'&entry.'+FORM.items+'='+enc(v.items||'')+'&entry.'+FORM.total+'='+enc(v.total||'')}
 var toastT;function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2200);}
+function shipTxt(s){if(s<=0)return money(SHIP);return s>=FREE?'免運（已滿 '+money(FREE)+'）':money(SHIP)+'（未滿 '+money(FREE)+' 需運費，再買 '+money(FREE-s)+' 即免運）'}
 function money(n){return 'NT$ '+Number(n).toLocaleString('zh-TW')}
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -297,7 +298,7 @@ function sub(){var s=0;for(var k in cart)s+=cart[k]*(byK[k].price||0);return s}
 function render(){var n=count(),s=sub(),ship=s>=FREE||s===0?0:SHIP;$('[data-count]').textContent=n;
  $$('[data-lines]').forEach(function(ul){ul.innerHTML=Object.keys(cart).map(function(k){var p=byK[k];
   return '<li><span class="pic"><img src="img/'+esc(p.img)+'.jpg" alt=""><i class="ref">圖片僅供參考，以實物為主</i></span><div><b>'+esc(p.name)+'</b><div class="small" style="margin:0">'+esc(p.spec)+'・'+money(p.price)+'</div><div class="q"><button type="button" data-cq="'+k+'" data-d="-1" aria-label="減少">−</button><span>'+cart[k]+'</span><button type="button" data-cq="'+k+'" data-d="1" aria-label="增加">+</button><button type="button" class="rm" data-rm="'+k+'">移除</button></div></div><span>'+money(p.price*cart[k])+'</span></li>'}).join('');});
- $$('[data-sub]').forEach(function(e){e.textContent=money(s)});$$('[data-ship]').forEach(function(e){e.textContent=ship?money(ship):'免運'});$$('[data-total]').forEach(function(e){e.textContent=money(s+ship)});
+ $$('[data-sub]').forEach(function(e){e.textContent=money(s)});$$('[data-ship]').forEach(function(e){e.textContent=shipTxt(s)});$$('[data-total]').forEach(function(e){e.textContent=money(s+ship)});
  $$('[data-cart-empty],[data-cart-empty2]').forEach(function(em){em.hidden=n>0});save('zh-cart',cart);}
 document.addEventListener('click',function(e){var b;
  if(b=e.target.closest('[data-add]')){var k=b.dataset.add,q=b.hasAttribute('data-one')?1:(+$('input','#pg-p-'+k+' .qty').value||1);var nq=(cart[k]||0)+q,lim=Math.min(MAXQ,remaining(k));if(lim<=0){toast(byK[k].name+' 目前補貨中');return}if(nq>lim){nq=lim;toast(byK[k].name+(lim<MAXQ?' 僅剩 '+lim+' 組':' 每筆訂單最多 '+MAXQ+' 組'));}cart[k]=nq;render();toast('已加入購物車：'+byK[k].name+' × '+nq);}
@@ -340,13 +341,13 @@ $('#ship').addEventListener('submit',function(e){e.preventDefault();var f=e.targ
  var v=shipVals();if(!v.name||!/^09\d{2}-?\d{3}-?\d{3}$/.test(v.phone)){err.textContent='請填寫收件人與正確的手機號碼。';err.hidden=false;return}
  var ae=addrErr(v);if(ae){err.textContent=ae;err.hidden=false;return}
  if(f.dataset.ok!=='1'){var s0=sub(),sh0=s0>=FREE?0:SHIP,it0=Object.keys(cart).map(function(k){return byK[k].name+' × '+cart[k]}).join('\n');
-  var rows=[['收件人',v.name],['手機',v.phone],['地址',v.addr],['付款方式',v.pay],['商品',it0],['運費',sh0?money(sh0):'免運'],['總額',money(s0+sh0)]];if(v.note)rows.push(['備註',v.note]);
+  var rows=[['收件人',v.name],['手機',v.phone],['地址',v.addr],['付款方式',v.pay],['商品',it0],['運費',shipTxt(s0)],['總額',money(s0+sh0)]];if(v.note)rows.push(['備註',v.note]);
   $('[data-confirm-body]').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');$('[data-confirm]').hidden=false;return}
  f.dataset.ok='';
   var btn=$('[data-submit]',f);btn.disabled=true;btn.textContent='送出中…';
  var s=sub(),ship=s>=FREE?0:SHIP,id=oid(),items=Object.assign({},cart),pay=v.pay,bank=pay==='銀行匯款';
  var lines=Object.keys(items).map(function(k){return '・'+byK[k].name+' × '+items[k]+'　'+money(byK[k].price*items[k])});
- var txt=['【澤海集訂單】'+id,'收件人：'+v.name,'手機：'+v.phone,'地址：'+v.addr].concat(v.email?['信箱：'+v.email]:[]).concat(['付款方式：'+pay,'商品：']).concat(lines).concat(['小計：'+money(s),'運費：'+(ship?money(ship):'免運'),'總額：'+money(s+ship)]);
+ var txt=['【澤海集訂單】'+id,'收件人：'+v.name,'手機：'+v.phone,'地址：'+v.addr].concat(v.email?['信箱：'+v.email]:[]).concat(['付款方式：'+pay,'商品：']).concat(lines).concat(['小計：'+money(s),'運費：'+shipTxt(s),'總額：'+money(s+ship)]);
  if(v.note)txt.push('備註：'+v.note);if(bank)txt.push('','匯款資訊：'+BANK.bank,'帳號：'+BANK.acct,'匯款金額：'+money(s+ship),'匯款後請用官方 LINE 告知帳號後五碼');
  var os=load('zh-orders',{});os[id]={id:id,at:new Date().toISOString(),text:txt.join('\n'),status:'已下單，等待確認',items:items,pay:pay};save('zh-orders',os);
  var short=stockCheck(items);if(short){err.textContent=short;err.hidden=false;btn.disabled=false;btn.textContent='送出訂單';return}
