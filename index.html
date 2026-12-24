@@ -300,7 +300,7 @@ function render(){var n=count(),s=sub(),ship=s>=FREE||s===0?0:SHIP;$('[data-coun
  $$('[data-sub]').forEach(function(e){e.textContent=money(s)});$$('[data-ship]').forEach(function(e){e.textContent=ship?money(ship):'免運'});$$('[data-total]').forEach(function(e){e.textContent=money(s+ship)});
  $$('[data-cart-empty],[data-cart-empty2]').forEach(function(em){em.hidden=n>0});save('zh-cart',cart);}
 document.addEventListener('click',function(e){var b;
- if(b=e.target.closest('[data-add]')){var k=b.dataset.add,q=b.hasAttribute('data-one')?1:(+$('input','#pg-p-'+k+' .qty').value||1);var nq=(cart[k]||0)+q,lim=Math.min(MAXQ,remaining(k));if(lim<=0){toast(byK[k].name+' 目前補貨中');return}if(nq>lim){nq=lim;toast(byK[k].name+(lim<MAXQ?' 僅剩 '+lim+' 組':' 每筆訂單最多 '+MAXQ+' 組'));}cart[k]=nq;render();openCart();}
+ if(b=e.target.closest('[data-add]')){var k=b.dataset.add,q=b.hasAttribute('data-one')?1:(+$('input','#pg-p-'+k+' .qty').value||1);var nq=(cart[k]||0)+q,lim=Math.min(MAXQ,remaining(k));if(lim<=0){toast(byK[k].name+' 目前補貨中');return}if(nq>lim){nq=lim;toast(byK[k].name+(lim<MAXQ?' 僅剩 '+lim+' 組':' 每筆訂單最多 '+MAXQ+' 組'));}cart[k]=nq;render();toast('已加入購物車：'+byK[k].name+' × '+nq);}
  if(b=e.target.closest('[data-cq]')){var k2=b.dataset.cq;cart[k2]=Math.min(MAXQ,remaining(k2),Math.max(0,(cart[k2]||0)+(+b.dataset.d)));if(!cart[k2])delete cart[k2];render();}
  if(b=e.target.closest('[data-rm]')){delete cart[b.dataset.rm];render();}
  if(e.target.closest('[data-cart-open]'))openCart();if(e.target.closest('[data-cart-close]'))closeCart();
