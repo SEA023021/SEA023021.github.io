@@ -288,9 +288,9 @@ footer { background: var(--mocha-d); color: var(--cream); margin-top: 48px; text
 <p class="small" data-addr-hint hidden></p>
 <label class="f"><span>備註（選填）</span><textarea id="note" name="note" rows="2" placeholder="例如：希望到貨時段"></textarea></label>
 <h2>付款方式</h2><div class="pays">
-<label><input type="radio" name="pay" value="銀行匯款" checked><b>銀行匯款</b><span>送出後會顯示匯款帳號，匯款後請用官方 LINE 告知帳號後五碼。</span></label>
-<div class="bank" data-paybank><h2>匯款資訊</h2><dl><div><dt>銀行</dt><dd>（007）第一銀行 東港分行</dd></div><div><dt>帳號</dt><dd><b>752-5047-9749</b></dd></div><div><dt>匯款金額</dt><dd><b data-total>NT$ 0</b></dd></div></dl><p class="small">請在 24 小時內完成匯款，並用官方 LINE 告知帳號後五碼，對帳完成後 3–5 天出貨。</p></div>
-<label><input type="radio" name="pay" value="貨到付款"><b>貨到付款</b><span>收到商品時付款給宅配人員。</span></label></div>
+<label hidden><input type="radio" name="pay" value="銀行匯款"><b>銀行匯款</b><span>送出後會顯示匯款帳號，匯款後請用官方 LINE 告知帳號後五碼。</span></label>
+<div class="bank" data-paybank hidden><h2>匯款資訊</h2><dl><div><dt>銀行</dt><dd>（007）第一銀行 東港分行</dd></div><div><dt>帳號</dt><dd><b>752-5047-9749</b></dd></div><div><dt>匯款金額</dt><dd><b data-total>NT$ 0</b></dd></div></dl><p class="small">請在 24 小時內完成匯款，並用官方 LINE 告知帳號後五碼，對帳完成後 3–5 天出貨。</p></div>
+<label><input type="radio" name="pay" value="貨到付款" checked><b>貨到付款</b><span>收到商品時付款給宅配人員。</span></label></div>
 <p class="err" data-err hidden></p>
 <button type="submit" class="add" data-submit>送出訂單</button>
 <p class="small">現貨下單後 3–5 天出貨，冷凍宅配。</p></form></div></section>
@@ -402,7 +402,7 @@ $('#ship').addEventListener('submit',function(e){e.preventDefault();var f=e.targ
  var os=load('zh-orders',{});os[id]={id:id,at:new Date().toISOString(),text:txt.join('\n'),status:'已下單，等待確認',items:items,pay:pay};save('zh-orders',os);
  var short=stockCheck(items);if(short){err.textContent=short;err.hidden=false;btn.disabled=false;btn.textContent='送出訂單';return}
  postForm(v,id,items,s,ship).then(function(){var d=$('#pg-done');$('[data-oid]',d).textContent=id;$('[data-order-text]',d).value=txt.join('\n');$('[data-donebank]',d).hidden=!bank;$('[data-donetotal]',d).textContent=money(s+ship);
-  cart={};render();f.reset();$('[data-paybank]').hidden=false;btn.disabled=false;btn.textContent='送出訂單';location.hash='done';});});
+  cart={};render();f.reset();$('[data-paybank]').hidden=true;btn.disabled=false;btn.textContent='送出訂單';location.hash='done';});});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy-acct]');if(!b)return;var t=BANK.acct,done=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製帳號'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else done();});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var ta=$('[data-order-text]',b.closest('details')||document);
  var done=function(){var t0=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=t0},1500)};
